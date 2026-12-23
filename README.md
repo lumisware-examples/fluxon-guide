@@ -1,6 +1,12 @@
 # Fluxon 개발자 실습 가이드
 
-Fluxon(플럭슨) 개발자 영상 강의를 따라 하며 **업무 요청을 처리하는 Python 코드와 React 화면**을 실습하는 저장소입니다. React 업무 보드에서 제목을 입력해 보고, Python 예제에서는 Worker가 제목을 검사한 결과를 확인합니다.
+## Fluxon이란?
+
+**Fluxon(플럭슨)은 Python으로 작성한 업무 로직을 서비스로 실행하는 백엔드 플랫폼입니다.** Gateway가 요청을 받으면 Worker가 해당 업무 모듈을 실행하고 Logger가 처리 기록을 남깁니다.
+
+## 이 저장소에서 실습할 내용
+
+영상 강의를 따라 React로 업무 보드 화면을 만들고, Python으로 작성한 업무 제목 검사 코드를 Worker에서 실행해 봅니다.
 
 Docker로 실행하면 내 PC에 Gateway, Worker, Logger와 MySQL, Redis, Kafka, S3 호환 저장소가 함께 준비됩니다. Python과 데이터베이스를 PC에 따로 설치할 필요가 없으며, S3 실습에 실제 AWS 계정도 필요하지 않습니다.
 
