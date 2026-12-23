@@ -1,6 +1,6 @@
 # Fluxon 개발자 실습 가이드
 
-Fluxon(플럭슨) 개발자 영상 강의를 따라 하며 **업무 요청을 처리하는 Python 코드와 React 화면**을 실습하는 저장소입니다. 첫 예제에서는 업무 제목을 입력하고, Worker에서 제목 검사 코드를 실행해 결과를 확인합니다.
+Fluxon(플럭슨) 개발자 영상 강의를 따라 하며 **업무 요청을 처리하는 Python 코드와 React 화면**을 실습하는 저장소입니다. React 업무 보드에서 제목을 입력해 보고, Python 예제에서는 Worker가 제목을 검사한 결과를 확인합니다.
 
 Docker로 실행하면 내 PC에 Gateway, Worker, Logger와 MySQL, Redis, Kafka, S3 호환 저장소가 함께 준비됩니다. Python과 데이터베이스를 PC에 따로 설치할 필요가 없으며, S3 실습에 실제 AWS 계정도 필요하지 않습니다.
 
@@ -9,16 +9,18 @@ Docker로 실행하면 내 PC에 Gateway, Worker, Logger와 MySQL, Redis, Kafka,
 
 ## 어떤 파일이 필요한가요?
 
+영상 순서는 아직 확정되지 않았습니다. 아래 표에서 원하는 실습 주제를 선택하세요. 영상 구성이나 배포 자료가 바뀌면 이 안내도 함께 갱신합니다.
+
 | 실습 목표 | 준비할 자료 | 필요한 프로그램 |
 |---|---|---|
 | 개발 환경을 시작하고 상태 확인 | `docker/compose.yaml` | Docker와 Compose |
-| 001편 Python 제목 검사 | 위 YAML과 `examples/001/001_examples.zip` | Docker와 Compose |
-| 001편 React 업무 보드 | `examples/001/001_examples.zip` | [Node.js LTS와 npm](https://nodejs.org/) |
+| Python 제목 검사 | 위 YAML과 업무 보드 실습 ZIP | Docker와 Compose |
+| React 업무 보드 | 업무 보드 실습 ZIP | [Node.js LTS와 npm](https://nodejs.org/) |
 | DB·S3 접속, 업그레이드와 이전 | `docker/실행방법.txt` | 텍스트 편집기 |
 
 [저장소](https://github.com/lumisware-examples/fluxon-guide)에서 필요한 파일을 열고 **Download raw file**을 선택하세요. Git을 설치할 필요는 없습니다. 위 경로에 파일이 아직 보이지 않는 경우 해당 실습 자료가 배포된 뒤 진행하세요.
 
-**실습용 폴더를 따로 만들어** 그 안에 `compose.yaml`을 저장하세요. 파일 확장자가 `.yaml.txt`로 바뀌지 않았는지 확인하세요. 강의 ZIP은 같은 폴더에 압축을 풉니다. 기존 코드의 수정 사항은 먼저 백업하세요.
+**실습용 폴더를 따로 만들어** 그 안에 `compose.yaml`을 저장하세요. 파일 확장자가 `.yaml.txt`로 바뀌지 않았는지 확인하세요. 업무 보드 실습 ZIP은 같은 폴더에 압축을 풉니다. 기존 코드의 수정 사항은 먼저 백업하세요.
 
 ## 1. PC 사양과 준비 사항
 
@@ -92,7 +94,7 @@ docker compose up -d
 
 MySQL의 데이터베이스와 사용자, Fluxon DB 풀 이름은 모두 `demo`입니다. S3 버킷은 `flx-demo`, 리전은 `us-east-1`입니다. 실습 계정과 접속 예시는 `docker/실행방법.txt`에서 확인하세요. Worker 안에서는 각각 `mysql:8306`과 `http://s3:8333`을 사용합니다.
 
-## 4. 001편 예제 실행
+## 4. 업무 제목 검사와 React 업무 보드 실습
 
 압축을 풀고 실습 폴더 바로 아래에 `backend`와 `frontend`가 있는지 확인하세요. 두 예제는 독립적으로 실행됩니다.
 
