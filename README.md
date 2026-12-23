@@ -28,6 +28,19 @@ Docker를 실행하면 실습에 필요한 프로그램이 함께 준비됩니�
 
 > 개인 PC에서만 실습하고 실제 고객 정보나 비밀번호는 사용하지 마세요.
 
+### 영상별 실습 예제
+
+[설치](설치방법.md)를 마친 뒤 원하는 편의 ZIP 하나를 받으세요.
+
+| 강의 | 다운로드 | 소스 보기 |
+|---|---|---|
+| 003 예제 소스 복사와 폴더 연결 | [003_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/003_examples.zip) | [003](examples/003) |
+| 004 개발 도구 준비하기 | [004_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/004_examples.zip) | [004](examples/004) |
+
+수정한 파일은 백업한 뒤 압축을 풀고 `backend`와 `frontend`의 내용을 `compose.yaml` 옆의 같은 이름 폴더에 합치세요. 기존 `data`와 설정은 그대로 둡니다.
+
+004편은 편집기에서 `backend`를 열고, Node.js와 npm이 준비되면 `frontend`에서 `npm ci`, `npm start`를 차례로 실행하세요. 브라우저에서 `backend/demo/team/tasks/test/ToolCheck.json`을 선택하면 `ToolCheck · Fluxon 004`가 표시됩니다. 이 화면은 JSON을 PC에서만 읽습니다.
+
 ## 1. PC 사양과 준비 사항
 
 | 항목 | 실습 시작 기준 | 여유 있게 실습하려면 |
