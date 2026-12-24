@@ -1,6 +1,8 @@
 """편집기용 선언입니다. 실행은 Docker Worker에서 합니다."""
 from typing import Any, NoReturn
 
+__all__ = ["FLXWork", "DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+
 DEBUG: int
 INFO: int
 WARNING: int

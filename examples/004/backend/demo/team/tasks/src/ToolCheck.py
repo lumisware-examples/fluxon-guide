@@ -1,5 +1,5 @@
 """실습용 표시 문구를 확인합니다."""
-from work_lib import FLXWork
+from work_lib import *
 
 
 class ToolCheck(FLXWork):

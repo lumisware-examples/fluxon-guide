@@ -1,5 +1,5 @@
 """실습용 이름을 받아 인사말을 만듭니다."""
-from work_lib import FLXWork
+from work_lib import *
 
 
 class HelloFluxon(FLXWork):

@@ -1,6 +1,14 @@
 """004편 편집기용 선언입니다. 실행은 Docker Worker에서 합니다."""
 from typing import Any, NoReturn
 
+__all__ = ["FLXWork", "DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+
+DEBUG: int
+INFO: int
+WARNING: int
+ERROR: int
+CRITICAL: int
+
 class FLXWork:
     def FLX_Return_Error(self, ret_code: int, ret_msg: str='', is_traceback: bool=False, **msg_params) -> NoReturn: ...
     def FLX_Return_Normal(self, _return: Any | None=None, ret_code: int=0, ret_msg: str='', **msg_params) -> NoReturn: ...
