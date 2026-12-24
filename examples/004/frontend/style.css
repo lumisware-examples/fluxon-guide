@@ -1,8 +1,0 @@
-*{box-sizing:border-box}
-body{background:#101b37;color:#eef6ff;font:20px/1.6 system-ui;margin:0;display:grid;min-height:100vh;place-items:center}
-main{background:#1b2c50;padding:42px;border-radius:24px;width:min(90%,760px)}
-b{color:#77f4d4;letter-spacing:.1em}h1{margin:.25em 0}p{color:#c5d4ef}
-label{display:inline-block;background:#78f4d4;color:#112446;font-weight:bold;padding:12px 20px;border-radius:10px;cursor:pointer}
-input{position:absolute;width:1px;height:1px;opacity:0}
-label:focus-within{outline:3px solid white;outline-offset:5px}
-output{display:block;background:#0e1931;margin-top:28px;padding:20px;border-radius:12px;overflow-wrap:anywhere}

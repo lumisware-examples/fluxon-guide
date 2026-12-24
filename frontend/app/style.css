@@ -1,0 +1,26 @@
+* { box-sizing:border-box }
+body { margin:0; font:18px system-ui; color:#152c46; background:#edf3f8; --accent:#5147ad }
+main { max-width:780px; margin:5vh auto; padding:44px; background:white; border-radius:22px; box-shadow:0 10px 36px #162d4912 }
+strong { color:var(--accent); font-size:16px; letter-spacing:2px }
+h1 { margin:16px 0 8px; font-size:36px }
+p,small { color:#53647b; margin:0 }
+form { margin:36px 0 24px }
+label,b { font-weight:700 }
+div,section { display:flex; gap:14px; margin:10px 0 }
+input,button,section { padding:16px; border-radius:12px; font:inherit }
+input { border:1px solid #98acc0; flex:1; min-width:0 }
+button { color:white; background:var(--accent); border:none; min-width:98px; cursor:pointer }
+button:disabled { opacity:.65 }
+section { background:#edf3fa; color:#184272 }
+section[data-phase="실패"] { background:#fff1eb; color:#a33119 }
+section[data-phase="성공"] { background:#dff8ef; color:#00664b }
+b { flex:none }
+span { white-space:pre-wrap; overflow-wrap:anywhere }
+@media(max-width:600px){main{padding:20px} div{flex-direction:column}}
+nav { max-width:780px; margin:32px auto 0; padding:0 16px }
+a { color:var(--accent); text-decoration:none }
+ul { list-style:none; padding:0; margin:30px 0 0 }
+li a { display:grid; gap:6px; padding:20px; margin:12px 0; border-radius:14px; background:#f1f4fb }
+li a:hover,li a:focus-visible { background:#e7e5ff }
+small,section,p { overflow-wrap:anywhere }
+p { line-height:1.65 }
