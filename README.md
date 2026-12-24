@@ -36,10 +36,20 @@ Docker를 실행하면 실습에 필요한 프로그램이 함께 준비됩니�
 |---|---|---|
 | 003 예제 소스 복사와 폴더 연결 | [003_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/003_examples.zip) | [003](examples/003) |
 | 004 개발 도구 준비하기 | [004_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/004_examples.zip) | [004](examples/004) |
+| 005 첫 업무 모듈 만들기 | [005_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/005_examples.zip) | [005](examples/005) |
+| 006 테스터에서 Python 코드 실행하기 | [006_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/006_examples.zip) | [006](examples/006) |
 
 수정한 파일은 백업한 뒤 압축을 풀고 `backend`와 `frontend`의 내용을 `compose.yaml` 옆의 같은 이름 폴더에 합치세요. 기존 `data`와 설정은 그대로 둡니다.
 
 004편은 편집기에서 `backend`를 열고, Node.js와 npm이 준비되면 `frontend`에서 `npm ci`, `npm start`를 차례로 실행하세요. 브라우저에서 `backend/demo/team/tasks/test/ToolCheck.json`을 선택하면 `ToolCheck · Fluxon 004`가 표시됩니다. 이 화면은 JSON을 PC에서만 읽습니다.
+
+005·006편은 `backend/demo/team/tasks` 안의 `src/HelloFluxon.py`와 `test/HelloFluxon.json`을 사용합니다. `compose.yaml`이 있는 폴더에서 실행하세요.
+
+```sh
+docker compose exec -T worker python /app/tester.py demo team tasks HelloFluxon test
+```
+
+요청 파일의 `request_data.name`을 바꾸고 저장한 뒤 같은 명령으로 인사말을 확인하세요. 006편의 `frontend` 폴더에는 비교용 요청 파일 세 개가 있습니다.
 
 ## 1. PC 사양과 준비 사항
 
