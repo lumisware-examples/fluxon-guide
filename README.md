@@ -38,18 +38,33 @@ Docker를 실행하면 실습에 필요한 프로그램이 함께 준비됩니�
 | 004 개발 도구 준비하기 | [004_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/004_examples.zip) | [004](examples/004) |
 | 005 첫 업무 모듈 만들기 | [005_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/005_examples.zip) | [005](examples/005) |
 | 006 테스터에서 Python 코드 실행하기 | [006_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/006_examples.zip) | [006](examples/006) |
+| 007 Docker 로그와 PC에 저장된 로그 보기 | [007_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/007_examples.zip) | [007](examples/007) |
+| 008 개발용 배포와 첫 화면 테스트 | [008_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/008_examples.zip) | [008](examples/008) |
 
 수정한 파일은 백업한 뒤 압축을 풀고 `backend`와 `frontend`의 내용을 `compose.yaml` 옆의 같은 이름 폴더에 합치세요. 기존 `data`와 설정은 그대로 둡니다.
 
 004편은 편집기에서 `backend`를 열고, Node.js와 npm이 준비되면 `frontend`에서 `npm ci`, `npm start`를 차례로 실행하세요. 브라우저에서 `backend/demo/team/tasks/test/ToolCheck.json`을 선택하면 `ToolCheck · Fluxon 004`가 표시됩니다. 이 화면은 JSON을 PC에서만 읽습니다.
 
-005·006편은 `backend/demo/team/tasks` 안의 `src/HelloFluxon.py`와 `test/HelloFluxon.json`을 사용합니다. `compose.yaml`이 있는 폴더에서 실행하세요.
+005~008편은 `backend/demo/team/tasks` 안의 `src/HelloFluxon.py`와 `test/HelloFluxon.json`을 사용합니다. `compose.yaml`이 있는 폴더에서 실행하세요.
 
 ```sh
 docker compose exec -T worker python /app/tester.py demo team tasks HelloFluxon test
 ```
 
 요청 파일의 `request_data.name`을 바꾸고 저장한 뒤 같은 명령으로 인사말을 확인하세요. 006편의 `frontend` 폴더에는 비교용 요청 파일 세 개가 있습니다.
+
+007편은 테스터에서 `인사말 생성 시작`을 찾으세요. `docker compose logs --tail=30 -f worker`에서 기동 기록을 확인한 뒤 Ctrl+C를 누르고 `logs/demo/guide-worker.log`와 비교하세요.
+
+008편은 테스트가 끝나면 아래 순서로 개발용 배포와 화면 실행을 진행하세요. Node.js 22 이상과 npm을 권장합니다.
+
+```sh
+docker compose exec -T worker python /app/tester.py demo team tasks HelloFluxon src-deploy
+cd frontend
+npm ci
+npm start
+```
+
+[로컬 화면](http://127.0.0.1:4173)에서 **인사 요청**을 누르세요. 화면의 `cid`로 Worker 로그를 검색할 수 있습니다. Python 코드를 수정하면 `compose.yaml` 폴더에서 테스트와 개발용 배포를 다시 실행하세요. 예제 서버는 이 PC의 Docker 실습 전용입니다.
 
 ## 1. PC 사양과 준비 사항
 

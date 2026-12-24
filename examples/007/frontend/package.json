@@ -1,0 +1,15 @@
+{
+  "name": "fluxon-lab",
+  "private": true,
+  "scripts": {
+    "build": "esbuild app.jsx --bundle --outfile=dist/app.js",
+    "start": "npm run build && esbuild --servedir=. --serve=127.0.0.1:4173"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7"
+  }
+}
