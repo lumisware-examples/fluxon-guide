@@ -40,6 +40,8 @@ Docker를 실행하면 실습에 필요한 프로그램이 함께 준비됩니�
 | 006 테스터에서 Python 코드 실행하기 | [006_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/006_examples.zip) | [006](examples/006) |
 | 007 Docker 로그와 PC에 저장된 로그 보기 | [007_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/007_examples.zip) | [007](examples/007) |
 | 008 개발용 배포와 첫 화면 테스트 | [008_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/008_examples.zip) | [008](examples/008) |
+| 009 React로 업무 입력 화면 만들기 | [009_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/009_examples.zip) | [009](examples/009) |
+| 010 버튼을 누르면 어떤 요청이 갈까? | [010_examples.zip](https://github.com/lumisware-examples/fluxon-guide/raw/refs/heads/main/examples/010_examples.zip) | [010](examples/010) |
 
 수정한 파일은 백업한 뒤 압축을 풀고 `backend`와 `frontend`의 내용을 `compose.yaml` 옆의 같은 이름 폴더에 합치세요. 기존 `data`와 설정은 그대로 둡니다.
 
@@ -65,6 +67,20 @@ npm start
 ```
 
 [로컬 화면](http://127.0.0.1:4173)에서 **인사 요청**을 누르세요. 화면의 `cid`로 Worker 로그를 검색할 수 있습니다. Python 코드를 수정하면 `compose.yaml` 폴더에서 테스트와 개발용 배포를 다시 실행하세요. 예제 서버는 이 PC의 Docker 실습 전용입니다.
+
+**009·010편**은 각 편의 ZIP 하나로 실행할 수 있습니다. 이전 화면 서버를 종료한 뒤 `compose.yaml`이 있는 폴더에서 시작하세요. Node.js 22 이상과 npm을 권장합니다.
+
+```sh
+docker compose exec worker python /app/tester.py demo team tasks EchoTitle test
+docker compose exec worker python /app/tester.py demo team tasks EchoTitle src-deploy
+cd frontend/title-lab
+npm ci
+npm run build
+npm start
+```
+
+[업무 제목 화면](http://127.0.0.1:3000)에서 제목을 입력하고 **등록**을 누르세요. 제목을 돌려받으며 DB에는 저장하지 않습니다. 010편은 서버를 켜 둔 채 새 터미널의 `frontend/title-lab`에서 `node check.mjs`를 실행하세요. 예상 상태 코드는 순서대로 200, 400, 400, 403입니다.
+
 
 ## 1. PC 사양과 준비 사항
 

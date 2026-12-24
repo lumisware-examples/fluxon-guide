@@ -1,0 +1,12 @@
+{
+  "case": "work",
+  "com_code": "demo",
+  "group": "team",
+  "service": "tasks",
+  "call": "EchoTitle",
+  "cache_sec": 0,
+  "wait_sec": 10,
+  "request_data": {
+    "title": "회의 자료 준비"
+  }
+}

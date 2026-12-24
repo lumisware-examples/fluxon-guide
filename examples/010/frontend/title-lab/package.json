@@ -1,0 +1,19 @@
+{
+  "name": "title-lab",
+  "private": true,
+  "scripts": {
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1 -p 3000"
+  },
+  "dependencies": {
+    "next": "16.3.8",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "20.19.43",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.3"
+  }
+}
